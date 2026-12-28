@@ -22,6 +22,8 @@ This package is a thin adapter. It connects Vapor to the [Hokusai](https://githu
 ```bash
 # macOS
 brew install vips cairo pkg-config
+# Homebrew's libvips needs libarchive, which is keg-only: let pkg-config find it
+export PKG_CONFIG_PATH="$(brew --prefix libarchive)/lib/pkgconfig:$PKG_CONFIG_PATH"
 
 # Ubuntu/Debian
 sudo apt install libvips-dev libcairo2-dev pkg-config
